@@ -34,7 +34,7 @@
         <p>CMS propio · Proyecto Web 2026</p>
         <p class="md-derecha">React + TypeScript<br>FastAPI + PostgreSQL</p>
       </div>
-      <h1>Escribe, publica<br><em>y mide</em> tu blog.</h1>
+      <h1>Escribe, publica<br><em>y mide</em> tu blog.<span class="md-estrella" aria-hidden="true">✦</span></h1>
       <div class="md-hero-abajo">
         <p>El CMS de manu.dev junta todo el camino de una entrada: la escribes por bloques viendo cómo quedará,
           la mandas a revisión, la publicas con un botón y ves quién la lee.</p>
@@ -46,6 +46,9 @@
     </section>
 
     <figure class="md-hero-captura">
+      <!-- Marcas de corte en las esquinas (adorno) -->
+      <i class="md-corte md-corte-1" aria-hidden="true"></i><i class="md-corte md-corte-2" aria-hidden="true"></i>
+      <i class="md-corte md-corte-3" aria-hidden="true"></i><i class="md-corte md-corte-4" aria-hidden="true"></i>
       <img src="img/documentos_oscuro.jpg" alt="Lista de documentos del panel en modo oscuro">
       <figcaption><span>Fig. 1</span> Lista de documentos del panel, modo oscuro</figcaption>
     </figure>
@@ -61,7 +64,7 @@
     <!-- Funciones: filas numeradas como un índice -->
     <section id="funciones" class="md-seccion">
       <div class="md-encabezado">
-        <p class="md-rotulo">(01) Funciones</p>
+        <div><p class="md-rotulo">(01) Funciones</p><span class="md-guia" aria-hidden="true"></span></div>
         <h2>Todo lo que necesita un blog técnico, <em>sin salir del panel.</em></h2>
       </div>
 
@@ -127,7 +130,7 @@
     <!-- Cómo funciona: una línea de tiempo -->
     <section id="como-funciona" class="md-seccion">
       <div class="md-encabezado">
-        <p class="md-rotulo">(02) Cómo funciona</p>
+        <div><p class="md-rotulo">(02) Cómo funciona</p><span class="md-guia" aria-hidden="true"></span></div>
         <h2>De la idea al blog <em>en cuatro pasos.</em></h2>
       </div>
       <ol class="md-pasos">
@@ -141,7 +144,7 @@
     <!-- Arquitectura: una lista tipo tabla con los enlaces -->
     <section id="arquitectura" class="md-seccion">
       <div class="md-encabezado">
-        <p class="md-rotulo">(03) Arquitectura</p>
+        <div><p class="md-rotulo">(03) Arquitectura</p><span class="md-guia" aria-hidden="true"></span></div>
         <h2>Cuatro piezas, <em>cada una con su trabajo.</em></h2>
         <p class="md-nota">El CMS es el único que habla con todas. Si cambias una pieza, las demás siguen igual.</p>
       </div>
@@ -151,27 +154,27 @@
           <span>React + TypeScript. Donde escribes y publicas.</span>
           <code>manudev-cms-panel.vercel.app ↗</code>
         </a></li>
-        <li><a href="https://manudev-cms-api.vercel.app/docs">
+        <li><div>
           <span class="md-num">B</span><strong>API del CMS</strong>
           <span>FastAPI + PostgreSQL. Guarda entradas, plantillas y el blog.</span>
-          <code>manudev-cms-api.vercel.app ↗</code>
-        </a></li>
-        <li><a href="https://manudev-generador.onrender.com/health">
+          <code>manudev-cms-api.vercel.app</code>
+        </div></li>
+        <li><div>
           <span class="md-num">C</span><strong>API Generador</strong>
           <span>Arma el blog estático y lo sube a Vercel.</span>
-          <code>manudev-generador.onrender.com ↗</code>
-        </a></li>
-        <li><a href="https://manudev-metricas-api.vercel.app">
+          <code>manudev-generador.onrender.com</code>
+        </div></li>
+        <li><div>
           <span class="md-num">D</span><strong>API de Métricas</strong>
           <span>Cuenta las visitas y de dónde llegan.</span>
-          <code>manudev-metricas-api.vercel.app ↗</code>
-        </a></li>
+          <code>manudev-metricas-api.vercel.app</code>
+        </div></li>
       </ul>
     </section>
 
     <!-- Llamado final -->
     <section class="md-final">
-      <h2>¿Lo <em>pruebas?</em></h2>
+      <h2>¿Lo <em>pruebas?</em><span class="md-estrella md-estrella-chica" aria-hidden="true">✦</span></h2>
       <div>
         <p>Abre la consola o mira el blog que sale de ella.</p>
         <div class="md-acciones">
@@ -186,10 +189,7 @@
     <div class="md-pie-fila">
       <p>Hecho por <a href="https://manu-09-web.github.io/MiWebQuarto/">Manuel Herrera</a> · Universidad Politécnica de Chiapas</p>
       <p class="md-pie-links">
-        <a href="https://github.com/manu-09-web/manudev-cms-panel">Consola</a>
-        <a href="https://github.com/manu-09-web/manudev-cms-api">API CMS</a>
-        <a href="https://github.com/manu-09-web/manudev-generador-api">API Generador</a>
-        <a href="https://github.com/manu-09-web/manudev-metricas-api">API Métricas</a>
+        <a href="https://github.com/manu-09-web/manudev-cms-panel">Código de la consola</a>
       </p>
     </div>
     <p class="md-marca" aria-hidden="true">manu.dev/cms</p>
