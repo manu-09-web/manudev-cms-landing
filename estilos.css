@@ -181,6 +181,41 @@ figcaption span { color: var(--acento); margin-right: 0.8rem; }
 .md-guia { display: block; width: 48px; height: 1px; margin-top: 1rem; background: linear-gradient(90deg, var(--acento), transparent); position: relative; }
 .md-guia::before { content: ''; position: absolute; left: 0; top: -2px; width: 5px; height: 5px; border-radius: 50%; background: var(--acento); }
 
+/* Más adornos */
+/* Una crucecita donde se juntan las rayas de las cifras */
+.md-cifras { position: relative; }
+.md-cifras p { position: relative; }
+.md-cifras p + p::before {
+  content: '+'; position: absolute; left: -0.32em; top: -0.82em; font: 1rem var(--mono); color: var(--acento);
+}
+/* Cada captura de función lleva su "Fig." como la de la portada */
+#funciones { counter-reset: figura 1; }
+.md-funcion figure { counter-increment: figura; }
+.md-funcion figure::after {
+  content: 'Fig. ' counter(figura); display: block; margin-top: 0.7rem; font: 0.72rem var(--mono); color: var(--tenue);
+}
+/* El primer paso late como un led encendido */
+.md-pasos li:first-child::before { animation: md-latir 2s ease-in-out infinite; }
+@keyframes md-latir { 50% { box-shadow: 0 0 0 6px rgba(157, 154, 255, 0.15), 0 0 14px var(--acento); } }
+/* Círculo punteado tenue en la esquina del llamado final */
+.md-final { position: relative; }
+.md-final::before {
+  content: ''; position: absolute; right: 2%; top: -70px; width: 140px; height: 140px; border-radius: 50%;
+  border: 1px dashed var(--indigo); animation: md-girar 40s linear infinite; pointer-events: none;
+}
+
+/* Botón con borde tipo luz led que da vueltas */
+@property --angulo { syntax: '<angle>'; initial-value: 0deg; inherits: false; }
+.md-btn-led { position: relative; isolation: isolate; }
+.md-btn-led::before, .md-btn-led::after {
+  content: ''; position: absolute; inset: -4px; border-radius: inherit; z-index: -1;
+  background: conic-gradient(from var(--angulo), transparent 0 40%, var(--indigo) 55%, var(--acento) 75%, #fff 88%, transparent 100%);
+  animation: md-led 2.4s linear infinite;
+}
+/* La copia borrosa hace el brillo alrededor */
+.md-btn-led::after { inset: -8px; filter: blur(16px); opacity: 1; }
+@keyframes md-led { to { --angulo: 360deg; } }
+
 /* Celular */
 @media (max-width: 820px) {
   main, .md-nav, .md-pie { padding-left: 1.2rem; padding-right: 1.2rem; }
