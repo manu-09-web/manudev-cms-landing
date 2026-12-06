@@ -33,7 +33,7 @@
     <section class="md-hero">
       <div class="md-hero-arriba">
         <p>CMS propio · Proyecto Web 2026</p>
-        <p class="md-derecha">React + TypeScript<br>FastAPI + PostgreSQL</p>
+        <p class="md-derecha">React + TypeScript<br>FastAPI + PostgreSQL<br><span class="md-reloj">Chiapas, MX · <b data-reloj>--:--</b></span></p>
       </div>
       <h1>Escribe, publica<br><em>y mide</em> tu blog.<span class="md-estrella" aria-hidden="true">✦</span></h1>
       <div class="md-hero-abajo">
@@ -70,7 +70,7 @@
     <!-- Funciones: filas numeradas como un índice -->
     <section id="funciones" class="md-seccion">
       <div class="md-encabezado">
-        <div><p class="md-rotulo">(01) Funciones</p><span class="md-guia" aria-hidden="true"></span></div>
+        <div><p class="md-rotulo">(01) Funciones<i class="md-cursor">_</i></p><span class="md-guia" aria-hidden="true"></span></div>
         <h2>Todo lo que necesita un blog técnico, <em>sin salir del panel.</em></h2>
       </div>
 
@@ -78,6 +78,7 @@
         <span class="md-num">01</span>
         <div>
           <h3>Editor por bloques</h3>
+          <p class="md-chips"><span>React</span><span>TypeScript</span><span>Vercel Blob</span></p>
           <p>Encabezados, párrafos, código, imágenes, citas, listas y avisos. Cada bloque se sube, se baja o se quita,
             y el borrador se guarda solo mientras escribes.</p>
           <ul>
@@ -93,6 +94,7 @@
         <span class="md-num">02</span>
         <div>
           <h3>Revisa y publica con un botón</h3>
+          <p class="md-chips"><span>FastAPI</span><span>Generador</span><span>Vercel</span></p>
           <p>Cada entrada pasa por estados claros: borrador, en revisión, publicada o archivada. Al publicar, una ventana
             te muestra cada paso hasta que la entrada ya está en línea.</p>
           <ul>
@@ -108,6 +110,7 @@
         <span class="md-num">03</span>
         <div>
           <h3>Plantillas sin código</h3>
+          <p class="md-chips"><span>Tema en CSS</span><span>Modo claro/oscuro</span></p>
           <p>Cambia el color de acento, los colores del modo claro y oscuro y las tres letras del blog (títulos, texto y
             código). Lo ves en vivo antes de guardar.</p>
           <ul>
@@ -122,6 +125,7 @@
         <span class="md-num">04</span>
         <div>
           <h3>Visitas en un dashboard</h3>
+          <p class="md-chips"><span>API de Métricas</span><span>PostgreSQL</span></p>
           <p>El blog avisa a la API de Métricas cada vez que alguien lo lee. En el dashboard ves las vistas por día,
             las entradas más leídas y de dónde llegan.</p>
           <ul>
@@ -136,7 +140,7 @@
     <!-- Cómo funciona: una línea de tiempo -->
     <section id="como-funciona" class="md-seccion">
       <div class="md-encabezado">
-        <div><p class="md-rotulo">(02) Cómo funciona</p><span class="md-guia" aria-hidden="true"></span></div>
+        <div><p class="md-rotulo">(02) Cómo funciona<i class="md-cursor">_</i></p><span class="md-guia" aria-hidden="true"></span></div>
         <h2>De la idea al blog <em>en cuatro pasos.</em></h2>
       </div>
       <ol class="md-pasos">
@@ -150,7 +154,7 @@
     <!-- Arquitectura: una lista tipo tabla con los enlaces -->
     <section id="arquitectura" class="md-seccion">
       <div class="md-encabezado">
-        <div><p class="md-rotulo">(03) Arquitectura</p><span class="md-guia" aria-hidden="true"></span></div>
+        <div><p class="md-rotulo">(03) Arquitectura<i class="md-cursor">_</i></p><span class="md-guia" aria-hidden="true"></span></div>
         <h2>Cuatro piezas, <em>cada una con su trabajo.</em></h2>
         <p class="md-nota">El CMS es el único que habla con todas. Si cambias una pieza, las demás siguen igual.</p>
       </div>
@@ -192,16 +196,47 @@
     </section>
   </main>
 
+  <!-- Pie: columnas con enlaces, barra de abajo y la marca enorme -->
   <footer class="md-pie">
-    <div class="md-pie-fila">
-      <p>Hecho por <a href="https://manu-09-web.github.io/MiWebQuarto/">Manuel Herrera</a> · Universidad Politécnica de Chiapas</p>
-      <p class="md-pie-links">
-        <a href="https://github.com/manu-09-web/manudev-cms-panel">Código de la consola</a>
-      </p>
+    <div class="md-pie-arriba">
+      <div class="md-pie-marca">
+        <a class="md-logo" href="#">manu.dev<span>/cms</span></a>
+        <p>Un CMS hecho a mano para escribir, publicar y medir un blog técnico.</p>
+        <a class="md-btn md-btn-chico" href="https://manudev-cms-panel.vercel.app">Abrir la consola →</a>
+      </div>
+      <div>
+        <h4>Sitios</h4>
+        <a href="https://manudev-cms-panel.vercel.app">Consola</a>
+        <a href="https://manudev-blog.vercel.app">Blog</a>
+        <a href="https://manu-09-web.github.io/MiWebQuarto/">Mi landing</a>
+      </div>
+      <div>
+        <h4>Código</h4>
+        <a href="https://github.com/manu-09-web/manudev-cms-panel">Repo de la consola</a>
+        <a href="https://github.com/manu-09-web">GitHub</a>
+      </div>
+      <div>
+        <h4>Hecho con</h4>
+        <p class="md-chips"><span>React</span><span>FastAPI</span><span>PostgreSQL</span><span>Vercel</span><span>Render</span></p>
+      </div>
     </div>
-    <a class="md-arriba" href="#">↑ volver arriba</a>
+    <div class="md-pie-abajo">
+      <p>© 2026 <a href="https://manu-09-web.github.io/MiWebQuarto/">Manuel Herrera</a> · Universidad Politécnica de Chiapas</p>
+      <p class="md-pie-estado"><i></i>Hecho en Chiapas ✦ <span data-reloj>--:--</span></p>
+      <a class="md-arriba" href="#">↑ volver arriba</a>
+    </div>
     <p class="md-marca" aria-hidden="true">manu.dev/cms</p>
   </footer>
+
+  <script>
+    // Pone la hora de Chiapas en los lugares marcados con data-reloj
+    function ponerHora() {
+      const hora = new Date().toLocaleTimeString('es-MX', { timeZone: 'America/Mexico_City', hour: '2-digit', minute: '2-digit' });
+      document.querySelectorAll('[data-reloj]').forEach((el) => { el.textContent = hora; });
+    }
+    ponerHora();
+    setInterval(ponerHora, 30000);
+  </script>
 
 </body>
 </html>
