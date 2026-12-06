@@ -10,7 +10,8 @@
   <meta property="og:image" content="img/documentos_oscuro.jpg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <!-- Geist para el texto, Geist Mono para detalles y Instrument Serif (cursiva) para las palabras de acento -->
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@1&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="estilos.css">
 </head>
 <body>
@@ -27,35 +28,45 @@
   </header>
 
   <main>
-    <!-- Portada -->
+    <!-- Portada: título grande alineado a la izquierda, datos a los lados -->
     <section class="md-hero">
-      <p class="md-etiqueta">CMS propio · React + FastAPI</p>
-      <h1>Escribe, publica y mide<br>tu blog desde <span>un solo panel</span></h1>
-      <p class="md-sub">El CMS de manu.dev junta todo el camino de una entrada: la escribes por bloques viendo cómo quedará,
-        la mandas a revisión, la publicas con un botón y ves quién la lee.</p>
-      <div class="md-acciones">
-        <a class="md-btn" href="https://manudev-cms-panel.vercel.app">Abrir la consola →</a>
-        <a class="md-btn md-btn-fantasma" href="https://manudev-blog.vercel.app">Ver el blog</a>
+      <div class="md-hero-arriba">
+        <p>CMS propio · Proyecto Web 2026</p>
+        <p class="md-derecha">React + TypeScript<br>FastAPI + PostgreSQL</p>
       </div>
-      <figure class="md-captura md-captura-hero">
-        <img src="img/documentos_oscuro.jpg" alt="Lista de documentos del panel en modo oscuro">
-      </figure>
+      <h1>Escribe, publica<br><em>y mide</em> tu blog.</h1>
+      <div class="md-hero-abajo">
+        <p>El CMS de manu.dev junta todo el camino de una entrada: la escribes por bloques viendo cómo quedará,
+          la mandas a revisión, la publicas con un botón y ves quién la lee.</p>
+        <div class="md-acciones">
+          <a class="md-btn" href="https://manudev-cms-panel.vercel.app">Abrir la consola →</a>
+          <a class="md-enlace" href="https://manudev-blog.vercel.app">Ver el blog</a>
+        </div>
+      </div>
     </section>
 
-    <!-- Números -->
-    <section class="md-cifras">
-      <div><strong>7</strong><span>pantallas</span></div>
-      <div><strong>9</strong><span>tipos de bloque</span></div>
-      <div><strong>4</strong><span>APIs conectadas</span></div>
-      <div><strong>1</strong><span>botón para publicar</span></div>
+    <figure class="md-hero-captura">
+      <img src="img/documentos_oscuro.jpg" alt="Lista de documentos del panel en modo oscuro">
+      <figcaption><span>Fig. 1</span> Lista de documentos del panel, modo oscuro</figcaption>
+    </figure>
+
+    <!-- Números en una sola línea, sin cajas -->
+    <section class="md-cifras" aria-label="El CMS en números">
+      <p><strong>07</strong>pantallas</p>
+      <p><strong>09</strong>tipos de bloque</p>
+      <p><strong>04</strong>APIs conectadas</p>
+      <p><strong>01</strong>botón para publicar</p>
     </section>
 
-    <!-- Funciones -->
+    <!-- Funciones: filas numeradas como un índice -->
     <section id="funciones" class="md-seccion">
-      <p class="md-etiqueta">Funciones</p>
-      <h2>Todo lo que necesitas para un blog técnico</h2>
+      <div class="md-encabezado">
+        <p class="md-rotulo">(01) Funciones</p>
+        <h2>Todo lo que necesita un blog técnico, <em>sin salir del panel.</em></h2>
+      </div>
 
       <article class="md-funcion">
+        <span class="md-num">01</span>
         <div>
           <h3>Editor por bloques</h3>
           <p>Encabezados, párrafos, código, imágenes, citas, listas y avisos. Cada bloque se sube, se baja o se quita,
@@ -66,10 +77,11 @@
             <li>Imágenes guardadas en Vercel Blob</li>
           </ul>
         </div>
-        <figure class="md-captura"><img src="img/editor_oscuro.jpg" alt="Editor de entradas"></figure>
+        <figure><img src="img/editor_oscuro.jpg" alt="Editor de entradas"></figure>
       </article>
 
-      <article class="md-funcion md-funcion-invertida">
+      <article class="md-funcion">
+        <span class="md-num">02</span>
         <div>
           <h3>Revisa y publica con un botón</h3>
           <p>Cada entrada pasa por estados claros: borrador, en revisión, publicada o archivada. Al publicar, una ventana
@@ -80,23 +92,25 @@
             <li>Enlace directo para ver la entrada publicada</li>
           </ul>
         </div>
-        <figure class="md-captura md-captura-chica"><img src="img/publicar.jpg" alt="Ventana de publicación"></figure>
+        <figure class="md-img-chica"><img src="img/publicar.jpg" alt="Ventana de publicación"></figure>
       </article>
 
       <article class="md-funcion">
+        <span class="md-num">03</span>
         <div>
           <h3>Plantillas sin código</h3>
           <p>Cambia el color de acento, los colores del modo claro y oscuro y las tres letras del blog (títulos, texto y
             código). Lo ves en vivo antes de guardar.</p>
           <ul>
-            <li>Cuatro ejemplos para empezar: Editorial, Terminal, Revista y Documentación</li>
+            <li>Cuatro ejemplos: Editorial, Terminal, Revista y Documentación</li>
             <li>Una plantilla marca el tema de todo el blog</li>
           </ul>
         </div>
-        <figure class="md-captura"><img src="img/editor_plantilla.jpg" alt="Editor de plantilla"></figure>
+        <figure><img src="img/editor_plantilla.jpg" alt="Editor de plantilla"></figure>
       </article>
 
-      <article class="md-funcion md-funcion-invertida">
+      <article class="md-funcion">
+        <span class="md-num">04</span>
         <div>
           <h3>Visitas en un dashboard</h3>
           <p>El blog avisa a la API de Métricas cada vez que alguien lo lee. En el dashboard ves las vistas por día,
@@ -106,62 +120,79 @@
             <li>Sin servicios de terceros: la API es propia</li>
           </ul>
         </div>
-        <figure class="md-captura"><img src="img/dashboard_oscuro.jpg" alt="Dashboard de visitas"></figure>
+        <figure><img src="img/dashboard_oscuro.jpg" alt="Dashboard de visitas"></figure>
       </article>
     </section>
 
-    <!-- Cómo funciona -->
+    <!-- Cómo funciona: una línea de tiempo -->
     <section id="como-funciona" class="md-seccion">
-      <p class="md-etiqueta">Cómo funciona</p>
-      <h2>De la idea al blog en cuatro pasos</h2>
+      <div class="md-encabezado">
+        <p class="md-rotulo">(02) Cómo funciona</p>
+        <h2>De la idea al blog <em>en cuatro pasos.</em></h2>
+      </div>
       <ol class="md-pasos">
-        <li><span>01</span><h3>Escribe</h3><p>Crea una entrada y agrega bloques con la vista previa al lado.</p></li>
-        <li><span>02</span><h3>Revisa</h3><p>Mándala a revisión antes de que salga al público.</p></li>
-        <li><span>03</span><h3>Publica</h3><p>Un botón: el CMS avisa al generador y el blog se actualiza.</p></li>
-        <li><span>04</span><h3>Mide</h3><p>Revisa en el dashboard cuántas personas la leyeron.</p></li>
+        <li><span>Paso 01</span><h3>Escribe</h3><p>Crea una entrada y agrega bloques con la vista previa al lado.</p></li>
+        <li><span>Paso 02</span><h3>Revisa</h3><p>Mándala a revisión antes de que salga al público.</p></li>
+        <li><span>Paso 03</span><h3>Publica</h3><p>Un botón: el CMS avisa al generador y el blog se actualiza.</p></li>
+        <li><span>Paso 04</span><h3>Mide</h3><p>Revisa en el dashboard cuántas personas la leyeron.</p></li>
       </ol>
     </section>
 
-    <!-- Arquitectura -->
+    <!-- Arquitectura: una lista tipo tabla con los enlaces -->
     <section id="arquitectura" class="md-seccion">
-      <p class="md-etiqueta">Arquitectura</p>
-      <h2>Cuatro piezas, cada una con su trabajo</h2>
-      <p class="md-sub">El CMS es el único que habla con todas. Si cambias una pieza, las demás siguen igual.</p>
-      <div class="md-piezas">
-        <a class="md-pieza" href="https://manudev-cms-panel.vercel.app">
-          <h3>Consola</h3><p>React + TypeScript. Donde escribes y publicas.</p><code>manudev-cms-panel</code>
-        </a>
-        <a class="md-pieza" href="https://manudev-cms-api.vercel.app/docs">
-          <h3>API del CMS</h3><p>FastAPI + PostgreSQL. Guarda entradas, plantillas y el blog.</p><code>manudev-cms-api</code>
-        </a>
-        <a class="md-pieza" href="https://manudev-generador.onrender.com/health">
-          <h3>API Generador</h3><p>Arma el blog estático y lo sube a Vercel.</p><code>manudev-generador</code>
-        </a>
-        <a class="md-pieza" href="https://manudev-metricas-api.vercel.app">
-          <h3>API de Métricas</h3><p>Cuenta las visitas y de dónde llegan.</p><code>manudev-metricas-api</code>
-        </a>
+      <div class="md-encabezado">
+        <p class="md-rotulo">(03) Arquitectura</p>
+        <h2>Cuatro piezas, <em>cada una con su trabajo.</em></h2>
+        <p class="md-nota">El CMS es el único que habla con todas. Si cambias una pieza, las demás siguen igual.</p>
       </div>
+      <ul class="md-piezas">
+        <li><a href="https://manudev-cms-panel.vercel.app">
+          <span class="md-num">A</span><strong>Consola</strong>
+          <span>React + TypeScript. Donde escribes y publicas.</span>
+          <code>manudev-cms-panel.vercel.app ↗</code>
+        </a></li>
+        <li><a href="https://manudev-cms-api.vercel.app/docs">
+          <span class="md-num">B</span><strong>API del CMS</strong>
+          <span>FastAPI + PostgreSQL. Guarda entradas, plantillas y el blog.</span>
+          <code>manudev-cms-api.vercel.app ↗</code>
+        </a></li>
+        <li><a href="https://manudev-generador.onrender.com/health">
+          <span class="md-num">C</span><strong>API Generador</strong>
+          <span>Arma el blog estático y lo sube a Vercel.</span>
+          <code>manudev-generador.onrender.com ↗</code>
+        </a></li>
+        <li><a href="https://manudev-metricas-api.vercel.app">
+          <span class="md-num">D</span><strong>API de Métricas</strong>
+          <span>Cuenta las visitas y de dónde llegan.</span>
+          <code>manudev-metricas-api.vercel.app ↗</code>
+        </a></li>
+      </ul>
     </section>
 
     <!-- Llamado final -->
     <section class="md-final">
-      <h2>Pruébalo en vivo</h2>
-      <p class="md-sub">Abre la consola o mira el blog que sale de ella.</p>
-      <div class="md-acciones">
-        <a class="md-btn" href="https://manudev-cms-panel.vercel.app">Abrir la consola →</a>
-        <a class="md-btn md-btn-fantasma" href="https://manudev-blog.vercel.app">Ver el blog</a>
+      <h2>¿Lo <em>pruebas?</em></h2>
+      <div>
+        <p>Abre la consola o mira el blog que sale de ella.</p>
+        <div class="md-acciones">
+          <a class="md-btn" href="https://manudev-cms-panel.vercel.app">Abrir la consola →</a>
+          <a class="md-enlace" href="https://manudev-blog.vercel.app">Ver el blog</a>
+        </div>
       </div>
     </section>
   </main>
 
   <footer class="md-pie">
-    <p>Hecho por <a href="https://manu-09-web.github.io/MiWebQuarto/">Manuel Herrera</a> · Universidad Politécnica de Chiapas</p>
-    <p class="md-pie-links">
-      <a href="https://github.com/manu-09-web/manudev-cms-panel">Consola</a>
-      <a href="https://github.com/manu-09-web/manudev-cms-api">API CMS</a>
-      <a href="https://github.com/manu-09-web/manudev-generador-api">API Generador</a>
-      <a href="https://github.com/manu-09-web/manudev-metricas-api">API Métricas</a>
-    </p>
+    <div class="md-pie-fila">
+      <p>Hecho por <a href="https://manu-09-web.github.io/MiWebQuarto/">Manuel Herrera</a> · Universidad Politécnica de Chiapas</p>
+      <p class="md-pie-links">
+        <a href="https://github.com/manu-09-web/manudev-cms-panel">Consola</a>
+        <a href="https://github.com/manu-09-web/manudev-cms-api">API CMS</a>
+        <a href="https://github.com/manu-09-web/manudev-generador-api">API Generador</a>
+        <a href="https://github.com/manu-09-web/manudev-metricas-api">API Métricas</a>
+      </p>
+    </div>
+    <p class="md-marca" aria-hidden="true">manu.dev/cms</p>
   </footer>
 
 </body>
