@@ -216,6 +216,37 @@ figcaption span { color: var(--acento); margin-right: 0.8rem; }
 .md-btn-led::after { inset: -8px; filter: blur(16px); opacity: 1; }
 @keyframes md-led { to { --angulo: 360deg; } }
 
+/* Detallitos */
+/* Versión junto al logo */
+.md-version { font: 0.68rem var(--mono); color: var(--acento); border: 1px solid var(--borde); border-radius: 999px; padding: 0.1rem 0.5rem; margin-left: -1.2rem; }
+/* "desliza" con una rayita que baja */
+.md-bajar { display: flex; align-items: center; gap: 0.7rem; margin: 2.5rem 0 0; font: 0.72rem var(--mono); color: var(--tenue); text-transform: uppercase; letter-spacing: 0.15em; }
+.md-bajar span { width: 1px; height: 34px; background: linear-gradient(var(--acento), transparent); animation: md-bajar 1.8s ease-in-out infinite; transform-origin: top; }
+@keyframes md-bajar { 0% { transform: scaleY(0); } 50% { transform: scaleY(1); } 100% { transform: scaleY(1); opacity: 0; } }
+/* Chip flotante sobre la captura */
+.md-chip {
+  position: absolute; z-index: 2; right: 4%; top: -1.3rem; margin: 0; display: flex; align-items: center; gap: 0.5rem;
+  padding: 0.55rem 1rem; border-radius: 999px; font-size: 0.85rem; color: var(--texto);
+  background: rgba(23, 26, 74, 0.85); border: 1px solid var(--borde); backdrop-filter: blur(8px);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.4); transform: rotate(2deg); animation: md-flotar 5s ease-in-out infinite;
+}
+.md-chip b { display: grid; place-items: center; width: 1.3rem; height: 1.3rem; border-radius: 50%; background: var(--acento); color: var(--fondo); font-size: 0.7rem; }
+@keyframes md-flotar { 50% { transform: rotate(2deg) translateY(-6px); } }
+/* Cinta que corre */
+.md-cinta { overflow: hidden; margin-top: 5rem; border-top: 1px solid var(--borde); border-bottom: 1px solid var(--borde);
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent); mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent); }
+.md-cinta p { display: flex; width: max-content; margin: 0; padding: 1rem 0; animation: md-cinta 40s linear infinite; }
+.md-cinta span { font: 0.85rem var(--mono); color: var(--suave); white-space: pre; }
+@keyframes md-cinta { to { transform: translateX(-50%); } }
+/* Flujo de la arquitectura */
+.md-flujo { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem; margin: -1.5rem 0 2.5rem; font: 0.8rem var(--mono); color: var(--acento); }
+.md-flujo span { color: var(--suave); border: 1px dashed var(--borde); border-radius: 6px; padding: 0.2rem 0.6rem; }
+/* Volver arriba */
+.md-arriba { display: inline-block; margin-top: 2rem; font: 0.78rem var(--mono); color: var(--suave); }
+.md-arriba:hover { color: var(--acento); }
+/* Si la persona pidió menos movimiento, se apaga todo */
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; } }
+
 /* Celular */
 @media (max-width: 820px) {
   main, .md-nav, .md-pie { padding-left: 1.2rem; padding-right: 1.2rem; }

@@ -19,6 +19,7 @@
   <!-- Barra de navegación -->
   <header class="md-nav">
     <a class="md-logo" href="#">manu.dev<span>/cms</span></a>
+    <span class="md-version">v1.0</span>
     <nav>
       <a href="#funciones">Funciones</a>
       <a href="#como-funciona">Cómo funciona</a>
@@ -43,12 +44,14 @@
           <a class="md-enlace" href="https://manudev-blog.vercel.app">Ver el blog</a>
         </div>
       </div>
+      <p class="md-bajar" aria-hidden="true"><span></span>desliza</p>
     </section>
 
     <figure class="md-hero-captura">
       <!-- Marcas de corte en las esquinas (adorno) -->
       <i class="md-corte md-corte-1" aria-hidden="true"></i><i class="md-corte md-corte-2" aria-hidden="true"></i>
       <i class="md-corte md-corte-3" aria-hidden="true"></i><i class="md-corte md-corte-4" aria-hidden="true"></i>
+      <p class="md-chip" aria-hidden="true"><b>✓</b> Entrada publicada en el blog</p>
       <img src="img/documentos_oscuro.jpg" alt="Lista de documentos del panel en modo oscuro">
       <figcaption><span>Fig. 1</span> Lista de documentos del panel, modo oscuro</figcaption>
     </figure>
@@ -60,6 +63,9 @@
       <p><strong>04</strong>APIs conectadas</p>
       <p><strong>01</strong>botón para publicar</p>
     </section>
+
+    <!-- Cinta de palabras que corre sola (el texto va dos veces para que no se corte) -->
+    <div class="md-cinta" aria-hidden="true"><p><span>Editor por bloques ✦ Vista previa en vivo ✦ Autoguardado ✦ Plantillas sin código ✦ Modo claro y oscuro ✦ Publicar con un botón ✦ Métricas propias ✦ </span><span>Editor por bloques ✦ Vista previa en vivo ✦ Autoguardado ✦ Plantillas sin código ✦ Modo claro y oscuro ✦ Publicar con un botón ✦ Métricas propias ✦ </span></p></div>
 
     <!-- Funciones: filas numeradas como un índice -->
     <section id="funciones" class="md-seccion">
@@ -148,6 +154,7 @@
         <h2>Cuatro piezas, <em>cada una con su trabajo.</em></h2>
         <p class="md-nota">El CMS es el único que habla con todas. Si cambias una pieza, las demás siguen igual.</p>
       </div>
+      <p class="md-flujo" aria-hidden="true"><span>Consola</span>→<span>API CMS</span>→<span>Generador</span>→<span>Blog</span>→<span>Métricas</span></p>
       <ul class="md-piezas">
         <li><a href="https://manudev-cms-panel.vercel.app">
           <span class="md-num">A</span><strong>Consola</strong>
@@ -192,6 +199,7 @@
         <a href="https://github.com/manu-09-web/manudev-cms-panel">Código de la consola</a>
       </p>
     </div>
+    <a class="md-arriba" href="#">↑ volver arriba</a>
     <p class="md-marca" aria-hidden="true">manu.dev/cms</p>
   </footer>
 
