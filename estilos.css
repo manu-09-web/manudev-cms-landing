@@ -144,11 +144,6 @@ figcaption span { color: var(--acento); margin-right: 0.8rem; }
 .md-final h2 { font-size: clamp(3.6rem, 11vw, 9rem); line-height: 0.9; letter-spacing: -0.06em; }
 .md-final p { color: var(--suave); margin: 0 0 1.5rem; font-size: 1.05rem; }
 
-.md-marca {
-  margin: 2rem 0 -0.18em; font-size: clamp(3.5rem, 14.5vw, 12rem); font-weight: 700; line-height: 1;
-  letter-spacing: -0.07em; white-space: nowrap; color: transparent; -webkit-text-stroke: 1px var(--indigo);
-}
-
 /* Adornos: pocos y chiquitos, para llenar huecos sin saturar */
 .md-hero { position: relative; }
 /* Texto vertical en la orilla derecha de la portada */
@@ -241,8 +236,7 @@ figcaption span { color: var(--acento); margin-right: 0.8rem; }
 /* Chips de tecnología */
 .md-chips { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0 0 1rem !important; }
 .md-chips span { font: 0.72rem var(--mono); color: var(--acento); background: rgba(157, 154, 255, 0.08); border: 1px solid var(--borde); border-radius: 999px; padding: 0.15rem 0.6rem; }
-/* Reloj y cursor */
-.md-reloj b { color: var(--acento); font-weight: 400; }
+/* Cursor que parpadea */
 .md-cursor { font-style: normal; animation: md-parpadeo 1s steps(1) infinite; }
 @keyframes md-parpadeo { 50% { opacity: 0; } }
 /* Los pasos se encienden al pasar el mouse */
@@ -252,29 +246,41 @@ figcaption span { color: var(--acento); margin-right: 0.8rem; }
 .md-pasos li:hover h3 { color: var(--acento); }
 
 /* Pie */
-.md-pie { max-width: var(--ancho); margin: 8rem auto 0; padding: 0 2rem; overflow: hidden; position: relative; }
+.md-pie { position: relative; max-width: var(--ancho); margin: 8rem auto 0; padding: 0 2rem; overflow: hidden; }
 /* Una línea de luz arriba del pie */
 .md-pie::before { content: ''; position: absolute; top: 0; left: 10%; right: 10%; height: 1px; background: linear-gradient(90deg, transparent, var(--acento), transparent); }
-.md-pie::after { content: ''; position: absolute; top: -60px; left: 30%; right: 30%; height: 120px; background: radial-gradient(ellipse at center, rgba(47, 44, 121, 0.55), transparent 70%); pointer-events: none; }
-.md-pie-arriba { position: relative; z-index: 1; display: grid; grid-template-columns: 1.6fr 1fr 1fr 1.2fr; gap: 2.5rem; padding: 4rem 0 3rem; }
-.md-pie-arriba h4 { margin: 0 0 1rem; font: 0.75rem var(--mono); color: var(--acento); text-transform: uppercase; letter-spacing: 0.1em; }
-.md-pie-arriba > div:not(.md-pie-marca) a { display: block; width: fit-content; color: var(--suave); font-size: 0.92rem; padding: 0.25rem 0; transition: color 0.15s, transform 0.15s; }
-.md-pie-arriba > div:not(.md-pie-marca) a:hover { color: var(--texto); transform: translateX(4px); }
-.md-pie-marca p { color: var(--suave); font-size: 0.92rem; max-width: 280px; margin: 0.8rem 0 1.3rem; }
-.md-pie-abajo { display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; padding: 1.4rem 0; border-top: 1px solid var(--borde); color: var(--tenue); font-size: 0.82rem; }
+.md-pie-centro, .md-pie-abajo { position: relative; z-index: 1; }
+.md-pie-centro { display: flex; flex-direction: column; align-items: center; text-align: center; padding: 5rem 0 9rem; }
+.md-pie-centro p { color: var(--suave); max-width: 360px; margin: 0.8rem 0 1.5rem; }
+.md-pie-abajo { display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap;
+  padding: 1.4rem 0 1.6rem; color: var(--tenue); font-size: 0.82rem; }
 .md-pie-abajo p { margin: 0; }
-.md-pie-estado { display: flex; align-items: center; gap: 0.5rem; font-family: var(--mono); }
-/* Puntito verde que late */
-.md-pie-estado i { width: 7px; height: 7px; border-radius: 50%; background: #4ade80; box-shadow: 0 0 8px #4ade80; animation: md-latir 2s ease-in-out infinite; }
-/* La marca se llena de color al pasar el mouse */
-.md-marca { transition: color 0.4s; cursor: default; }
-.md-marca:hover { color: rgba(157, 154, 255, 0.12); -webkit-text-stroke-color: var(--acento); }
+
+/* La marca gigante de fondo: degradado lila que se desvanece hacia abajo,
+   un contorno fino y un brillo que la cruza de vez en cuando */
+.md-marca {
+  position: absolute; left: 50%; bottom: 2.4rem; transform: translateX(-50%); z-index: 0; margin: 0;
+  font-size: clamp(4rem, 15vw, 12.5rem); font-weight: 700; line-height: 1; letter-spacing: -0.07em; white-space: nowrap;
+  color: transparent; -webkit-text-stroke: 1px rgba(157, 154, 255, 0.22);
+  background-image:
+    linear-gradient(110deg, transparent 40%, rgba(255, 255, 255, 0.35) 50%, transparent 60%),
+    linear-gradient(180deg, rgba(157, 154, 255, 0.28), rgba(47, 44, 121, 0.08) 75%, transparent);
+  background-size: 250% 100%, 100% 100%; background-repeat: no-repeat;
+  -webkit-background-clip: text; background-clip: text;
+  animation: md-brillo 7s ease-in-out infinite; pointer-events: none; user-select: none;
+}
+/* Resplandor índigo detrás de la marca */
+.md-pie::after { content: ''; position: absolute; left: 15%; right: 15%; bottom: 0; height: 60%; z-index: 0;
+  background: radial-gradient(ellipse at 50% 100%, rgba(47, 44, 121, 0.6), transparent 70%); pointer-events: none; }
+@keyframes md-brillo { 0%, 60% { background-position: 150% 0, 0 0; } 100% { background-position: -50% 0, 0 0; } }
 
 /* Si la persona pidió menos movimiento, se apaga todo */
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; } }
 
 /* Celular */
 @media (max-width: 820px) {
+  .md-pie-abajo { flex-direction: column; text-align: center; }
+  .md-pie-centro { padding-bottom: 5rem; }
   main, .md-nav, .md-pie { padding-left: 1.2rem; padding-right: 1.2rem; }
   .md-nav nav { display: none; }
   .md-nav .md-btn { margin-left: auto; }

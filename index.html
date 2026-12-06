@@ -33,7 +33,7 @@
     <section class="md-hero">
       <div class="md-hero-arriba">
         <p>CMS propio · Proyecto Web 2026</p>
-        <p class="md-derecha">React + TypeScript<br>FastAPI + PostgreSQL<br><span class="md-reloj">Chiapas, MX · <b data-reloj>--:--</b></span></p>
+        <p class="md-derecha">React + TypeScript<br>FastAPI + PostgreSQL</p>
       </div>
       <h1>Escribe, publica<br><em>y mide</em> tu blog.<span class="md-estrella" aria-hidden="true">✦</span></h1>
       <div class="md-hero-abajo">
@@ -196,47 +196,19 @@
     </section>
   </main>
 
-  <!-- Pie: columnas con enlaces, barra de abajo y la marca enorme -->
+  <!-- Pie: la marca gigante va de fondo y el contenido encima -->
   <footer class="md-pie">
-    <div class="md-pie-arriba">
-      <div class="md-pie-marca">
-        <a class="md-logo" href="#">manu.dev<span>/cms</span></a>
-        <p>Un CMS hecho a mano para escribir, publicar y medir un blog técnico.</p>
-        <a class="md-btn md-btn-chico" href="https://manudev-cms-panel.vercel.app">Abrir la consola →</a>
-      </div>
-      <div>
-        <h4>Sitios</h4>
-        <a href="https://manudev-cms-panel.vercel.app">Consola</a>
-        <a href="https://manudev-blog.vercel.app">Blog</a>
-        <a href="https://manu-09-web.github.io/MiWebQuarto/">Mi landing</a>
-      </div>
-      <div>
-        <h4>Código</h4>
-        <a href="https://github.com/manu-09-web/manudev-cms-panel">Repo de la consola</a>
-        <a href="https://github.com/manu-09-web">GitHub</a>
-      </div>
-      <div>
-        <h4>Hecho con</h4>
-        <p class="md-chips"><span>React</span><span>FastAPI</span><span>PostgreSQL</span><span>Vercel</span><span>Render</span></p>
-      </div>
+    <p class="md-marca" aria-hidden="true">manu.dev/cms</p>
+    <div class="md-pie-centro">
+      <a class="md-logo" href="#">manu.dev<span>/cms</span></a>
+      <p>Un CMS hecho a mano para escribir, publicar y medir un blog técnico.</p>
+      <a class="md-btn md-btn-chico" href="https://manudev-cms-panel.vercel.app">Abrir la consola →</a>
     </div>
     <div class="md-pie-abajo">
       <p>© 2026 <a href="https://manu-09-web.github.io/MiWebQuarto/">Manuel Herrera</a> · Universidad Politécnica de Chiapas</p>
-      <p class="md-pie-estado"><i></i>Hecho en Chiapas ✦ <span data-reloj>--:--</span></p>
       <a class="md-arriba" href="#">↑ volver arriba</a>
     </div>
-    <p class="md-marca" aria-hidden="true">manu.dev/cms</p>
   </footer>
-
-  <script>
-    // Pone la hora de Chiapas en los lugares marcados con data-reloj
-    function ponerHora() {
-      const hora = new Date().toLocaleTimeString('es-MX', { timeZone: 'America/Mexico_City', hour: '2-digit', minute: '2-digit' });
-      document.querySelectorAll('[data-reloj]').forEach((el) => { el.textContent = hora; });
-    }
-    ponerHora();
-    setInterval(ponerHora, 30000);
-  </script>
 
 </body>
 </html>
